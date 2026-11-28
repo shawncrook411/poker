@@ -191,4 +191,7 @@ def printMenu() : Int = {
     return option
 }
 
-def display_random() : Unit = {}
+def display_random() : Unit = {
+    Table.random()
+    Table.show()
+}

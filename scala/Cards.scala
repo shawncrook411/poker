@@ -136,17 +136,19 @@ object Table {
         }
     }
 
-    def add_opponents(new_opponents: List[Player]): Unit = {
-        opponents = List()
+    def add_opponents(new_opponents: List[Card]): Unit = {
+        var ops = new_opponents
 
-        for (p <- new_opponents) {
-            if (p.hand.toSet.size != 2) {
-                throw new IllegalArgumentException()
-            }
-
-            opponents = opponents :+ p
-            claim(p.hand)
+        if (ops.length % 2 != 0) {
+            throw new IllegalArgumentException()
         }
+
+        for (i <- 1 to ops.length / 2) {
+            opponents = opponents :+ new Player(ops.take(2))
+            ops = ops.drop(2)
+        }
+
+        claim(new_opponents)
     }
 
     def set_board(new_board: List[Card]) : Unit = {
@@ -191,8 +193,8 @@ object Table {
     def show(): Unit = {
         println("\tTable\n")
 
-        println(s"\tPlayer: ${player}\n")
-        println(s"\t\tEvaluation: ${HAND_LABELS(evaluate(community()).handType)}")
+        print(s"\tPlayer: ${player}")
+        println(s"\t\tEvaluation: ${HAND_LABELS(evaluate(community()).handType)}\n")
 
         var str = "\tBoard: "
         for (card <- board) {
@@ -200,10 +202,10 @@ object Table {
         }
         println(str + '\n')
 
-        var i = 0
+        var i = 1
         for (opponent <- opponents) {
             print(s"\tOpponent #$i: $opponent")
-            print(s"\t\tEvaluation: ${HAND_LABELS(evaluate(community(opponent)).handType)}")
+            println(s"\tEvaluation: ${HAND_LABELS(evaluate(community(opponent)).handType)}\n")
             i += 1
         }
 
@@ -223,13 +225,13 @@ object Table {
 
         set_board(deal(5))
 
-        var opponents = List[Player]()
+        var new_opponents = List[Card]()
 
         for (i <- 1 to 5) {
-            opponents = opponents :+ new Player(deal())
+            new_opponents = new_opponents ++ deal()
         }
 
-        add_opponents(opponents)
+        add_opponents(new_opponents)
     }
 
     def clear() : Unit = {

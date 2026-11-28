@@ -83,7 +83,6 @@ class Deck() {
     }
 
     def deal(n: Int): List[Card] = {
-        print("dealing......")
         val dealt = Random.shuffle(cards.toList).take(n)
 
         for (c <- dealt) {

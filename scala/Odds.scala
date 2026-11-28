@@ -255,4 +255,70 @@ def outs_calculator() : Unit = {
     }
 }
 
-def run_game() : Unit = {}
+def run_game() : Unit = {
+    var board: List[Card] = List()
+    var done = false
+
+    while (!done) {
+        try {
+            val hand = get_cards(playerHand=true)
+            Table.add_player_hand(hand)
+
+            board = get_cards(board=true)
+            Table.set_board(board)
+
+            val opponents = get_cards(opponents=true)
+            Table.add_opponents(opponents)
+
+            done = true
+        } catch {
+            case e: Exception => 
+                println("Invalid input, please try again")
+        }
+    }
+
+    println("Let the game begin!\n")
+
+    val need = 5 - board.length
+
+    Table.set_board(
+        board ++ Table.deal(need)
+    )
+
+    val cards = Table.community()
+    val player = evaluate(cards)
+
+    var win = true
+    var draw = false
+
+    var result : HandResult = null
+
+    for (opponent <- Table.opponents) {
+        val opponent_cards = Table.community(opponent)
+        result = evaluate(opponent_cards)
+
+        if (result.compare(player) == 0 && win == true) {
+            draw = true
+        }
+
+        if (result.compare(player) > 0) {
+            win = false
+            draw = false
+        }
+    }
+
+    Table.show()
+
+    if (draw) {
+        println(s"Player has choppped the pot with a ${HAND_LABELS(player.handType)}")
+        return
+    }
+
+    if (win) {
+        println(s"Congrats! You have won! You had a ${HAND_LABELS(player.handType)}")
+        return
+    }
+
+    println(s"Sorry, you have lost... Your opponent has a ${HAND_LABELS(result.handType)} and you only had a ${HAND_LABELS(player.handType)}")
+    return
+}   

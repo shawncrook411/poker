@@ -140,7 +140,7 @@ class Table:
     burned : list[Card] = []
 
     @staticmethod
-    def add_player_hand(hand):
+    def add_player_hand(hand : List[Card]):
 
         if len(set(hand)) != 2:
             raise TypeError

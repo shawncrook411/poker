@@ -1,7 +1,6 @@
 
 from enum import IntEnum
 import random
-from functools import wraps
 
 class Suit(IntEnum):
     SPADE=0
@@ -140,7 +139,7 @@ class Table:
     burned : list[Card] = []
 
     @staticmethod
-    def add_player_hand(hand : List[Card]):
+    def add_player_hand(hand : list[Card]):
 
         if len(set(hand)) != 2:
             raise TypeError
